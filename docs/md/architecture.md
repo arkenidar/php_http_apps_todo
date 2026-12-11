@@ -13,10 +13,13 @@ Request → www/router.php → routes/ → manager/ → db/
 
 ### 1. Entry Point
 
-`www/index.php` simply redirects to `www/router.php`:
+`www/index.php` simply redirects to `www/router.php`, preserving any query string
+(e.g. `?r=todo_list`) so it is not lost in the redirect:
 
 ```php
-<?php header('Location: router.php');
+<?php
+$query = $_SERVER['QUERY_STRING'] ?? '';
+header('Location: router.php' . ($query !== '' ? "?$query" : ''));
 ```
 
 ### 2. Router (`www/router.php`)
